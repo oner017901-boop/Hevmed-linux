@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+systemctl enable NetworkManager.service
+systemctl mask NetworkManager-wait-online.service
+systemctl mask systemd-networkd-wait-online.service

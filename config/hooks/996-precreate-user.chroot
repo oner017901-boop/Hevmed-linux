@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+if ! id hevmed >/dev/null 2>&1; then
+  useradd -m -u 1000 -s /bin/bash -G audio,video,plugdev,netdev hevmed
+fi
+install -d -o hevmed -g hevmed -m 0755 /home/hevmed/Desktop /home/hevmed/.config
+printf '%s\n' 'exec openbox-session' > /home/hevmed/.xsession
+chown hevmed:hevmed /home/hevmed/.xsession

@@ -1,0 +1,12 @@
+# Bu liste isteğe bağlı güvenlik profili içindir.
+nmap
+netcat-openbsd
+tcpdump
+whois
+dnsutils
+aircrack-ng
+wireshark
+john
+hydra
+sqlmap
+nikto

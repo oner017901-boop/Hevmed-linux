@@ -1,0 +1,131 @@
+name: Build i386 live ISO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+
+      - name: Check runner disk space
+        run: |
+          df -h /
+          available_kb="$(df -Pk / | awk 'NR == 2 { print $4 }')"
+          minimum_kb=$((15 * 1024 * 1024))
+          if [ "$available_kb" -lt "$minimum_kb" ]; then
+            echo "At least 15 GiB of free disk space is required; found $((available_kb / 1024 / 1024)) GiB." >&2
+            exit 1
+          fi
+
+      - name: Install live-build and smoke-test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            live-build debootstrap xorriso squashfs-tools isolinux \
+            syslinux-common qemu-system-x86
+          df -h /
+          available_kb="$(df -Pk / | awk 'NR == 2 { print $4 }')"
+          minimum_kb=$((15 * 1024 * 1024))
+          if [ "$available_kb" -lt "$minimum_kb" ]; then
+            echo "Less than 15 GiB remains after installing build tools." >&2
+            exit 1
+          fi
+
+      - name: Validate shell scripts and proxy configuration
+        run: |
+          bash -n build-iso.sh
+          find config/hooks -type f -print0 | xargs -0 -n1 sh -n
+          sh -n config/includes.chroot/usr/local/bin/love
+          sh -n config/includes.chroot/usr/local/bin/hevmed-i2p-browser
+          translations="$(sh config/includes.chroot/usr/local/bin/love me)"
+          test "$(printf '%s\n' "$translations" | wc -l)" -eq 10
+          for expected in \
+            'HevMed seni seviyor' \
+            'HevMed loves you' \
+            'HevMed ji te hez dike' \
+            'HevMed يحبك' \
+            'HevMed liebt dich' \
+            "HevMed t'aime" \
+            'HevMed te quiere' \
+            'HevMed любит тебя' \
+            'HevMed 爱你' \
+            'HevMedはあなたを愛しています'; do
+            printf '%s\n' "$translations" | grep -Fxq "$expected"
+          done
+          set +e
+          love_output="$(timeout --signal=TERM --kill-after=1s 2s sh config/includes.chroot/usr/local/bin/love 2>&1)"
+          love_status=$?
+          set -e
+          if [ "$love_status" -ne 124 ]; then
+            echo "The continuous love command exited unexpectedly with status $love_status." >&2
+            exit 1
+          fi
+          printf '%s\n' "$love_output" | grep -Fq 'Hevi ❤️'
+          test "$(printf '%s\n' "$love_output" | grep -c 'Hevi ❤️')" -ge 2
+          python3 -m json.tool config/includes.chroot/etc/firefox/policies/policies.json >/dev/null
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          policy = json.loads(Path("config/includes.chroot/etc/firefox/policies/policies.json").read_text())
+          proxy = policy["policies"]["Proxy"]
+          assert proxy["Mode"] == "manual"
+          assert proxy["Locked"] is True
+          assert proxy["HTTPProxy"] == "127.0.0.1:4444"
+          assert proxy["UseHTTPProxyForAllProtocols"] is True
+          assert "Passthrough" not in proxy
+          prefs = policy["policies"]["Preferences"]
+          assert prefs["network.dns.disablePrefetch"]["Value"] is True
+          assert prefs["network.dns.disablePrefetch"]["Status"] == "locked"
+          assert prefs["network.proxy.failover_direct"]["Value"] is False
+          assert prefs["network.proxy.failover_direct"]["Status"] == "locked"
+          assert prefs["media.peerconnection.enabled"]["Value"] is False
+          conf = Path("config/includes.chroot/etc/i2pd/i2pd.conf").read_text()
+          assert "[httpproxy]" in conf and "address = 127.0.0.1" in conf and "port = 4444" in conf
+          assert "[socksproxy]" in conf and "port = 4447" in conf
+          assert "outproxy = http://false.i2p" in conf
+          packages = set(Path("config/package-lists/hevmed-core.list.chroot").read_text().split())
+          assert "lightdm" in packages
+          assert not {"nodm", "xinit", "sudo", "xorg", "jwm"} & packages
+          hooks = "\n".join(path.read_text() for path in Path("config/hooks").rglob("*") if path.is_file())
+          assert "startx" not in hooks and "xinit" not in hooks
+          assert "NOPASSWD" not in hooks
+          PY
+
+      - name: Build ISO
+        run: sudo ./build-iso.sh
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HevMed-Linux-i386
+          path: build/HevMed-Linux-i386.iso
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Validate ISO and run QEMU boot smoke test
+        run: |
+          iso="build/HevMed-Linux-i386.iso"
+          test -s "$iso"
+          xorriso -indev "$iso" -report_el_torito plain
+          xorriso -indev "$iso" -find / -name filesystem.squashfs -print 2>&1 | tee /tmp/iso-files.txt
+          grep -q 'filesystem.squashfs' /tmp/iso-files.txt
+          sha256sum "$iso"
+          set +e
+          timeout --signal=TERM --kill-after=5s 90s \
+            qemu-system-i386 -m 512 -cpu pentium3 -cdrom "$iso" -boot d \
+            -display none -monitor none -serial none -no-reboot -no-shutdown
+          qemu_status=$?
+          set -e
+          if [ "$qemu_status" -ne 124 ]; then
+            echo "QEMU exited unexpectedly with status $qemu_status." >&2
+            exit 1
+          fi
+          echo "QEMU remained running until the 90-second smoke-test timeout."

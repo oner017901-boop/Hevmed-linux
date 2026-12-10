@@ -1,0 +1,5 @@
+# config/source - options for live-build(7), source stage
+
+LB_SOURCE="false"
+
+LB_SOURCE_IMAGES="tar"

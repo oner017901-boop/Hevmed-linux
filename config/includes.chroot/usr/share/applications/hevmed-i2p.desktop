@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=HevMed I2P
+Comment=Firefox trafiğini yerel i2pd proxy üzerinden yönlendir
+Exec=hevmed-i2p-browser
+Icon=network-workgroup
+Terminal=false
+Type=Application
+Categories=Network;Security;

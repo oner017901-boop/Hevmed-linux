@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+systemctl enable i2pd.service
+
+install -d /usr/lib/firefox-esr/distribution
+ln -sf /etc/firefox/policies/policies.json \
+  /usr/lib/firefox-esr/distribution/policies.json

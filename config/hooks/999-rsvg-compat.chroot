@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+rm -f /usr/bin/rsvg
+cat > /usr/bin/rsvg <<'EOF'
+set -eu
+format=png
+height=
+width=
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --format) format="$2"; shift 2 ;;
+    --height) height="$2"; shift 2 ;;
+    --width) width="$2"; shift 2 ;;
+  esac
+done
+input="${1:?input SVG gerekli}"
+output="${2:?output PNG gerekli}"
+args=""
+[ -n "$height" ] && args="$args --height $height"
+[ -n "$width" ] && args="$args --width $width"
+exec rsvg-convert --format "$format" $args -o "$output" "$input"
+EOF
+chmod +x /usr/bin/rsvg

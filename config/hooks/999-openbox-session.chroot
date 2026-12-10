@@ -1,0 +1,76 @@
+#!/bin/sh
+set -eu
+
+install -d -o hevmed -g hevmed -m 0755 \
+  /home/hevmed/.config/openbox \
+  /home/hevmed/.config/pcmanfm/LXDE \
+  /home/hevmed/.config/gtk-3.0
+install -d -m 0755 /usr/share/backgrounds/hevmed
+
+rsvg-convert --width 1280 --height 720 \
+  --output /usr/share/backgrounds/hevmed/moon-mountains.png \
+  /usr/share/backgrounds/hevmed/moon-mountains.svg
+
+cat > /home/hevmed/.config/openbox/autostart <<'EOF'
+pcmanfm --desktop --profile LXDE &
+tint2 &
+EOF
+
+cat > /home/hevmed/.config/pcmanfm/LXDE/desktop-items-0.conf <<'EOF'
+[*]
+wallpaper_mode=stretch
+wallpaper=/usr/share/backgrounds/hevmed/moon-mountains.png
+desktop_bg=#100d1c
+desktop_fg=#f5f0ff
+desktop_shadow=#100d1c
+desktop_font=Sans 10
+show_wm_menu=1
+EOF
+
+cat > /home/hevmed/.config/gtk-3.0/settings.ini <<'EOF'
+[Settings]
+gtk-theme-name=Adwaita-dark
+gtk-icon-theme-name=Adwaita
+gtk-font-name=Sans 10
+gtk-application-prefer-dark-theme=1
+EOF
+
+cat > /home/hevmed/.config/tint2/tint2rc <<'EOF'
+panel_items = LTSC
+panel_position = bottom center horizontal
+panel_size = 100% 34
+panel_margin = 0 0
+panel_padding = 8 4 8
+wm_menu = 1
+panel_background_id = 1
+tooltip = 1
+taskbar_mode = multi_desktop
+taskbar_padding = 4 3 4
+task_icon = 1
+task_text = 1
+task_width = 180
+task_centered = 0
+launcher_padding = 4 3 4
+launcher_icon_size = 22
+clock_format = %H:%M
+clock_font = Sans 10
+clock_padding = 6 3
+
+# Background 1
+rounded = 10
+border_width = 1
+background_color = #171326 94
+border_color = #9a7bff 75
+EOF
+
+cat > /etc/lightdm/lightdm-gtk-greeter.conf <<'EOF'
+[greeter]
+background=/usr/share/backgrounds/hevmed/moon-mountains.png
+theme-name=Adwaita-dark
+icon-theme-name=Adwaita
+font-name=Sans 10
+EOF
+
+chown -R hevmed:hevmed /home/hevmed/.config
+chmod 0755 /home/hevmed/.config/openbox/autostart
+chmod 0755 /usr/local/bin/love /usr/local/bin/hevmed-i2p-browser

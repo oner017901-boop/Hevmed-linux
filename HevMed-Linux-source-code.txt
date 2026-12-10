@@ -5,6 +5,8 @@ Mimari: Debian Bookworm i386 (32-bit)
 
 Bu dosya, ISO üretiminde kullanılan metin tabanlı kaynakları içerir.
 Binary ISO ve paketler bu TXT dosyasına dahil edilmemiştir.
+Bu eski anlık görüntü güncel değildir ve önceki hatalı yapılandırmaları içerir.
+Güncel derleme girdileri depodaki çıkarılmış dosyalardır; bu dosya ISO derlemesinde kullanılmamalıdır.
 
 
 ------------------------------------------------------------

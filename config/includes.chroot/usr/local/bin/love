@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -eq 1 ] && [ "$1" = "me" ]; then
+  printf '%s\n' \
+    'HevMed seni seviyor' \
+    'HevMed loves you' \
+    'HevMed ji te hez dike' \
+    'HevMed يحبك' \
+    'HevMed liebt dich' \
+    "HevMed t'aime" \
+    'HevMed te quiere' \
+    'HevMed любит тебя' \
+    'HevMed 爱你' \
+    'HevMedはあなたを愛しています'
+  exit 0
+fi
+
+if [ "$#" -ne 0 ]; then
+  printf 'Usage: %s [me]\n' "$0" >&2
+  exit 2
+fi
+
+while :; do
+  printf 'Hevi ❤️\n'
+  sleep 1
+done
