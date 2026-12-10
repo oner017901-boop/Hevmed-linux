@@ -113,6 +113,7 @@ jobs:
             bash -euxc '
               apt-get update
               apt-get install -y --no-install-recommends \
+                ca-certificates debian-archive-keyring gpgv \
                 live-build debootstrap xorriso squashfs-tools isolinux syslinux-common
               ./build-iso.sh
             '
