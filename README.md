@@ -15,7 +15,7 @@ sudo ./build-iso.sh
 
 The generated image is `build/HevMed-Linux-i386.iso`. The build refuses to overwrite an existing output, so an older ISO in the repository root remains untouched.
 
-The `Build i386 live ISO` GitHub Actions workflow is manually dispatched from the selected branch. It checks free disk space, validates the shell/configuration inputs, builds the ISO, checks the ISO filesystem and BIOS boot metadata, and runs a headless QEMU boot smoke test with 512 MB RAM. The workflow artifact is temporary and retained for seven days; this does not certify graphical startup on physical hardware.
+The `Build i386 live ISO` GitHub Actions workflow runs only on pushes to the dedicated `oner017901-boop-hevmed-linux-iso-workflow` branch. It checks free disk space, validates the shell/configuration inputs, builds the ISO, checks the ISO filesystem and BIOS boot metadata, and runs a headless QEMU boot smoke test with 512 MB RAM. The workflow artifact is temporary and retained for seven days; this does not certify graphical startup on physical hardware.
 
 ## Desktop and startup
 

@@ -1,7 +1,9 @@
 name: Build i386 live ISO
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - oner017901-boop-hevmed-linux-iso-workflow
 
 permissions:
   contents: read
