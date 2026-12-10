@@ -39,7 +39,6 @@ lb config \
   --parent-mirror-binary https://deb.debian.org/debian \
   --parent-mirror-debian-installer https://deb.debian.org/debian \
   --security false \
-  --volatile false \
   --keyring-packages debian-archive-keyring \
   --hdd-label HEVMED_32 \
   --linux-packages linux-image \
