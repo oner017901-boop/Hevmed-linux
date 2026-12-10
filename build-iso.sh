@@ -33,16 +33,12 @@ lb config \
   --mirror-bootstrap https://deb.debian.org/debian \
   --mirror-binary https://deb.debian.org/debian \
   --mirror-chroot https://deb.debian.org/debian \
-  --mirror-chroot-security https://security.debian.org/debian-security \
-  --mirror-binary-security https://security.debian.org/debian-security \
   --mirror-debian-installer https://deb.debian.org/debian \
   --parent-mirror-bootstrap https://deb.debian.org/debian \
   --parent-mirror-chroot https://deb.debian.org/debian \
-  --parent-mirror-chroot-security https://security.debian.org/debian-security \
   --parent-mirror-binary https://deb.debian.org/debian \
-  --parent-mirror-binary-security https://security.debian.org/debian-security \
   --parent-mirror-debian-installer https://deb.debian.org/debian \
-  --security true \
+  --security false \
   --volatile false \
   --keyring-packages debian-archive-keyring \
   --hdd-label HEVMED_32 \

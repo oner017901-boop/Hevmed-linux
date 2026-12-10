@@ -93,6 +93,8 @@ jobs:
           assert "[httpproxy]" in conf and "address = 127.0.0.1" in conf and "port = 4444" in conf
           assert "[socksproxy]" in conf and "port = 4447" in conf
           assert "outproxy = http://false.i2p" in conf
+          security_source = Path("config/archives/security.list.chroot").read_text()
+          assert "security.debian.org/debian-security bookworm-security" in security_source
           packages = set(Path("config/package-lists/hevmed-core.list.chroot").read_text().split())
           assert "lightdm" in packages
           assert not {"nodm", "xinit", "sudo", "xorg", "jwm"} & packages
