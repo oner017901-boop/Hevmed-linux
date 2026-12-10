@@ -60,5 +60,5 @@ ln -sf /usr/lib/ISOLINUX/isolinux.bin /root/isolinux/isolinux.bin
 ln -sf /usr/lib/syslinux/modules/bios/vesamenu.c32 /root/isolinux/vesamenu.c32
 
 lb build
-mv binary.hybrid.iso "$ISO_PATH"
+mv live-image-i386.hybrid.iso "$ISO_PATH"
 echo "Oluşturuldu: $ISO_PATH"
