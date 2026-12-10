@@ -22,7 +22,7 @@ xserver-xorg-video-all
 fonts-dejavu
 fonts-liberation
 fonts-noto-color-emoji
-adwaita-gtk-theme
+gnome-themes-extra-data
 i2pd
 isolinux
 syslinux-utils
