@@ -131,7 +131,7 @@ jobs:
           iso="build/HevMed-Linux-i386.iso"
           test -s "$iso"
           xorriso -indev "$iso" -report_el_torito plain
-          xorriso -indev "$iso" -find / -name filesystem.squashfs -print 2>&1 | tee /tmp/iso-files.txt
+          xorriso -indev "$iso" -find / -name filesystem.squashfs -exec lsdl 2>&1 | tee /tmp/iso-files.txt
           grep -q 'filesystem.squashfs' /tmp/iso-files.txt
           sha256sum "$iso"
           set +e
