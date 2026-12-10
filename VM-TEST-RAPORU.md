@@ -43,7 +43,7 @@ ed334ca0a1de8c6a04e936e7d52fbbbefc69a478be407b69bb9c4aec6b3b50c4
 
 Yukarıdaki sonuçlar önceki ISO'ya aittir; yeni kaynakla oluşturulacak ISO için test sonucu değildir. Önceki yapılandırma LightDM'i maskeliyor, özel `xinit` servisini görüntü yöneticisi olarak bağlıyor ve ayrıca TTY profilinden `startx` çalıştırıyordu. Yeni kaynakta LightDM tek grafik oturum yöneticisi olarak etkinleştirildi ve bu çakışan yollar kaldırıldı.
 
-Yeni ISO'nun Actions derlemesi ve BIOS/QEMU başlatma smoke testi, bu rapor düzenlenirken henüz tamamlanmamıştı. Bu testler LightDM ekranını, Openbox masaüstünü veya gerçek fiziksel donanım uyumluluğunu tek başına doğrulamaz.
+Bu rapor bölümü ilk yazıldığında yeni ISO'nun Actions derlemesi ve BIOS/QEMU başlatma smoke testi henüz tamamlanmamıştı. Bu testler LightDM ekranını, Openbox masaüstünü veya gerçek fiziksel donanım uyumluluğunu tek başına doğrulamaz.
 
 ## Yeni i386 ISO doğrulaması
 
