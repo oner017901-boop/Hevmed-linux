@@ -1,0 +1,2 @@
+e3f3fd7449bc05a86d76df0db20c132a6c0857c50cbdfdd01d7b7f354927516d  HevMed-Linux-i386.iso
+f7f7b0a2d725e2859a6f40f83000a64ffbb86609793fcb53b5efad8b1e0b1a58  HevMed-Linux-source.zip
